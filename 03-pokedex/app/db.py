@@ -9,12 +9,8 @@ class Db:
     def get(self, index: PokemonId) -> PokemonName | None:
         return self.pokemon[index] if index in self.pokemon else None
 
-    def set(self, index: int, name: PokemonName) -> bool:
-        if index < 0:
-            return False
-
-        self.pokemon[index] = name
-        return True
+    def set(self, id: PokemonId, name: PokemonName):
+        self.pokemon[id] = name
 
     def ids(self) -> list[PokemonId]:
         return [id for id in self.pokemon]
