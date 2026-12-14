@@ -1,13 +1,16 @@
-from fastapi import FastAPI, Path
-from typing import Annotated
-from pokedex import POKEDEX
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+from pokedex import router
 
 app = FastAPI()
+app.include_router(router)
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def root():
-    return "This is a Pokedex for the first generation. Use '/get/{id}' to get more information on a Pokemon!"
-
-@app.get("/get/{id}")
-def get(id: Annotated[int, Path(ge=min(POKEDEX), le=max(POKEDEX))]):
-    return f"It's {POKEDEX[id]}!"
+    return """
+    <h1>Pokédex</h1>
+    <a href='/docs'>API docs</a>
+    <p>Use /pokedex/all to get more all Pokemon!</p>
+    <p>Use /pokedex/get/{id} to get more information on a Pokemon!</p>
+    <p>Use /pokedex/random to get a random Pokemon!</p>
+    """
