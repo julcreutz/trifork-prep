@@ -1,4 +1,31 @@
-POKEMON = {
+from app.models import PokemonName, PokemonId
+
+class Db:
+    pokemon: dict[PokemonId, PokemonName]
+
+    def __init__(self, pokemon: dict[PokemonId, PokemonName] = {}):
+        self.pokemon = pokemon
+
+    def get(self, index: PokemonId) -> PokemonName | None:
+        return self.pokemon[index] if index in self.pokemon else None
+
+    def set(self, index: int, name: PokemonName) -> bool:
+        if index < 0:
+            return False
+
+        self.pokemon[index] = name
+        return True
+
+    def ids(self) -> list[PokemonId]:
+        return [id for id in self.pokemon]
+
+    def names(self) -> list[PokemonName]:
+        return [self.pokemon[id] for id in self.pokemon]
+
+    def count(self) -> int:
+        return len(self.pokemon)
+
+db = Db({
     1: "Bulbasaur",
     2: "Ivysaur",
     3: "Venusaur",
@@ -150,6 +177,4 @@ POKEMON = {
     149: "Dragonite",
     150: "Mewtwo",
     151: "Mew",
-}
-
-POKEMON_MIN_INDEX, POKEMON_MAX_INDEX = min(POKEMON), max(POKEMON)
+})

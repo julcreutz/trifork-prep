@@ -32,8 +32,13 @@ def test_get_valid(id: int):
     response = client.get(f"pokedex/get/{id}")
     assert response.status_code == status.HTTP_200_OK
 
-@pytest.mark.parametrize("id", [0, -1, 152])
+@pytest.mark.parametrize("id", [152])
 def test_get_invalid(id):
+    response = client.get(f"pokedex/get/{id}")
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+
+@pytest.mark.parametrize("id", [-1, 0])
+def test_get_out_of_bounds(id):
     response = client.get(f"pokedex/get/{id}")
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
