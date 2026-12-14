@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
-from pokedex import router
+from app.routers.pokedex import pokedex
 
 app = FastAPI()
-app.include_router(router)
+app.include_router(pokedex.router)
 
 @app.get("/", response_class=HTMLResponse)
 def root():

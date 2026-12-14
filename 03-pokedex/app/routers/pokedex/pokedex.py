@@ -1,8 +1,8 @@
 import random
 from fastapi import APIRouter
-from fastapi.responses import HTMLResponse, RedirectResponse
-from models import Pokemon, PokemonId
-from pokemon import POKEMON, POKEMON_MIN_INDEX, POKEMON_MAX_INDEX
+from fastapi.responses import RedirectResponse
+from app.models import Pokemon, PokemonId
+from app.pokemon import POKEMON, POKEMON_MIN_INDEX, POKEMON_MAX_INDEX
 
 router = APIRouter(prefix="/pokedex")
 
