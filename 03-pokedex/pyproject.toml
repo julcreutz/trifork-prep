@@ -1,0 +1,13 @@
+[project]
+name = "03-pokedex"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Julian Creutz", email = "julcreutz@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.168.0",
+    "uvicorn>=0.56.0",
+]
