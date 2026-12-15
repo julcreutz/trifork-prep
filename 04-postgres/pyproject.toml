@@ -1,0 +1,30 @@
+[project]
+name = "04-postgres"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Julian Creutz", email = "julcreutz@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.168.0",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "uvicorn>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "asgi-lifespan>=2.1.0",
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "testcontainers[postgres]>=4.15.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
